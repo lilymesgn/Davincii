@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Base document setup
+───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark font-body antialiased;
+  /* Seamless light/dark transition — the single most important
+     "premium feel" detail: color-scheme swaps without a hard cut. */
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Note: .font-display itself doesn't need a rule here — Tailwind already
+   generates that utility class from tailwind.config.ts's fontFamily.display
+   token. Applying it to h1–h4 only avoids a self-referential @apply. */
+h1, h2, h3, h4 {
+  @apply font-display tracking-wide;
+}
+
+/* Respect reduced-motion users across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus ring in brand blue — accessibility floor */
+:focus-visible {
+  outline: 2px solid #00bfff;
+  outline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────────
+   Signature accent: electric-blue text gradient
+   used sparingly for hero headlines only
+───────────────────────────────────────────── */
+.text-glow-gradient {
+  background: linear-gradient(90deg, #00bfff 0%, #7ee8ff 50%, #00bfff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* ─────────────────────────────────────────────
+   Subtle Ethiopian cross / mesh motif
+   Used as a faint 4%-opacity texture on section
+   backgrounds — a quiet nod to local craft,
+   never louder than the product photography.
+───────────────────────────────────────────── */
+.ethio-pattern {
+  background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0);
+  background-size: 28px 28px;
+  color: #00bfff;
+  opacity: 0.06;
+}
+
+.dark .ethio-pattern {
+  opacity: 0.1;
+}
+
+/* Scrollbar — kept minimal and on-brand */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #00bfff55;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #00bfff99; }
